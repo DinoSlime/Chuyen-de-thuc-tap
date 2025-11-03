@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thêm nhắc nhở</title>
+
+  <!-- 🔗 CSS chính -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- ⚙️ Script xử lý thêm nhắc nhở (gửi dữ liệu, load danh mục, v.v.) -->
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+  <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+    <img src="assets/images/img.webp" alt="Logo" />
+    <span>Nhắc Nhở Học Tập</span>
+  </a>
+  <a href="#" onclick="logout()" class="logout-btn">Đăng xuất</a>
+</header>
+
+
+  <!-- 📦 Khung form chính -->
+  <div class="form-container">
+    <h2>Thêm nhắc nhở</h2>
+
+    <!-- 📝 Form thêm nhắc nhở -->
+    <form id="addForm">
+
+      <!-- 🔹 Tiêu đề -->
+      <label for="title">Tiêu đề:</label>
+      <input type="text" id="title"  placeholder="Nhập tiêu đề..." required>
+
+      <!-- 🔹 Nội dung -->
+      <label for="content">Nội dung:</label>
+      <textarea id="content" placeholder="Nhập nội dung cần ghi nhớ..."></textarea>
+
+      <!-- 🔹 Hạn chót -->
+      <label for="due_date">Hạn chót:</label>
+      <input type="date" id="due_date">
+
+      <!-- 🔹 Danh mục (load động từ database bằng JS) -->
+      <label for="category">Danh mục:</label>
+      <select id="category" name="category">
+        <option value="">-- Chọn danh mục --</option>
+        <!-- JS sẽ tự thêm các <option> danh mục ở đây -->
+      </select>
+
+      <!-- 🔹 Độ ưu tiên -->
+      <label for="priority">Độ ưu tiên:</label>
+      <select id="priority" class="uutien">
+        <option value="Cao">Cao</option>
+        <option value="Trung bình" selected>Trung bình</option>
+        <option value="Thấp">Thấp</option>
+      </select>
+
+      <!-- 🔹 Nút gửi -->
+      <button type="submit">Thêm</button>
+    </form>
+
+    <!-- 🔙 Liên kết quay lại trang danh sách -->
+    <p><a href="index.html">← Về danh sách</a></p>
+  </div>
+
+</body>
+</html>

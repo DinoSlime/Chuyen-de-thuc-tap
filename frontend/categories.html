@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý danh mục</title>
+
+  <!-- 🔗 CSS giao diện chung -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- ⚙️ Script xử lý danh mục (thêm, xóa, sửa, load danh sách, v.v.) -->
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+  <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+    <img src="assets/images/img.webp" alt="Logo" />
+    <span>Nhắc Nhở Học Tập</span>
+  </a>
+  <a href="#" onclick="logout()" class="logout-btn">Đăng xuất</a>
+</header>
+
+
+  <!-- 📦 Khung bao form -->
+  <div class="form-cate">
+    <h2>Quản lý danh mục</h2>
+
+    <!-- 🔹 Khu vực thêm danh mục mới -->
+    <label for="categoryName">Tên danh mục</label>
+    <input type="text" id="categoryName" placeholder="Nhập tên danh mục...">
+    
+    <button 
+      type="button" 
+      onclick="addCategory()"
+      class="cate-btn"
+    >
+      Thêm
+    </button>
+
+    <!-- 🔹 Thông báo thành công / thất bại -->
+    <div id="message" class="message"></div>
+
+    <!-- 📋 Bảng hiển thị danh sách danh mục -->
+    <table id="categoryTable">
+      <thead>
+        <tr>
+          <th>Tên danh mục</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="categoriesList">
+      </tbody>
+    </table>
+    <div id="categoryPagination" class="pagination-container"></div>
+
+    <!-- 🔙 Link quay lại trang nhắc nhở -->
+    <p><a href="index.html">← Về trang nhắc nhở</a></p>
+  </div>
+
+</body>
+</html>

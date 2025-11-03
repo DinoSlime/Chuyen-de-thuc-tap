@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập</title>
+
+  <!-- 🔗 CSS giao diện chung -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- ⚙️ Script xử lý đăng nhập -->
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+  <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+    <img src="assets/images/img.webp" alt="Logo" />
+    <span>Nhắc Nhở Học Tập</span>
+  </a>
+</header>
+
+
+  <!-- 🔔 Vùng hiển thị thông báo (thành công / lỗi) -->
+  <div id="message" class="message"></div>
+
+  <!-- 📦 Khung form đăng nhập -->
+  <div class="form-container">
+    <h2>Đăng nhập</h2>
+
+    <!-- 📝 Form đăng nhập -->
+    <form id="loginForm">
+      <!-- Nhập tên đăng nhập -->
+      <input 
+        type="text" 
+        id="username" 
+        placeholder="Tên đăng nhập" 
+        required
+      >
+
+      <!-- Nhập mật khẩu -->
+      <input 
+        type="password" 
+        id="password" 
+        placeholder="Mật khẩu" 
+        required
+      >
+
+      <!-- Nút gửi -->
+      <button type="submit">Đăng nhập</button>
+    </form>
+
+    <!-- Liên kết sang trang đăng ký -->
+    <p>
+      Chưa có tài khoản?
+      <a href="register.html">Đăng ký</a>
+    </p>
+  </div>
+
+</body>
+</html>

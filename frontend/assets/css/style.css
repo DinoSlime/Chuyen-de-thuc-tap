@@ -1,0 +1,751 @@
+/* -------------------- RESET CƠ BẢN -------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Toàn bộ body: căn giữa, nền chuyển màu */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2fc3ce, #dfe793);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px;
+}
+
+/* =======================================================
+   FORM (Login & Register)
+   ======================================================= */
+.form-container {
+  width: 400px;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+  margin: auto;
+  
+}
+
+/* Tiêu đề trong form */
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #007bff;
+}
+
+/* Nhãn của các ô input */
+.form-container label {
+  display: block;
+  margin: 8px 0 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Các ô input */
+.form-container input[type="text"],
+.form-container input[type="password"],
+.form-container input[type="email"],
+.form-container input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Nút submit trong form */
+.form-container button {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.form-container button:hover {
+  background: #0056b3;
+}
+
+/* Phần link dưới form (VD: "Đã có tài khoản? Đăng nhập") */
+.form-container p {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+.form-cate p {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+.form-container p a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.form-container p a:hover {
+  text-decoration: underline;
+}
+
+/* Hiển thị lỗi đăng nhập/đăng ký */
+.error {
+  color: red;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* =======================================================
+   TRANG INDEX (Danh sách / Bảng dữ liệu)
+   ======================================================= */
+.table-container {
+  width: 95%;
+  max-width: 1000px;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+  margin: auto;
+  margin-top: 80px;
+}
+
+.table-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #007bff;
+}
+
+/* Bảng dữ liệu */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th, table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-size: 14px;
+}
+
+table th {
+  background: #007bff;
+  color: white;
+}
+
+/* Liên kết hành động (Sửa / Xóa) */
+.actions a {
+  margin: 0 5px;
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.actions a:hover {
+  color: #ff0000;
+}
+.form-cate{
+  width: 95%;
+  max-width: 1000px;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+  margin: auto;
+}
+.form-cate button {
+  width: 10%;
+  padding: 10px;
+  
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.cate-btn {
+  width: 10%;
+  padding: 10px;
+  background: #007bff;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.cate-btn:hover {
+  background: #0056b3;
+}
+.form-cate input[type="text"],
+.form-cate input[type="password"],
+.form-cate input[type="email"],
+.form-cate input[type="date"] {
+  width: 50%;
+  padding: 10px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* =======================================================
+   MODAL XÁC NHẬN (Confirm modal)
+   ======================================================= */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Nội dung modal */
+.modal-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Hành động trong modal (nút Có / Không) */
+.modal-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.modal-actions button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#confirmYes { background: #e74c3c; color: white; }
+#confirmNo { background: #bdc3c7; }
+
+/* Hiệu ứng mở modal */
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+
+
+/* =======================================================
+   THÔNG BÁO (MESSAGE)
+   ======================================================= */
+.message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  display: none;
+  font-weight: bold;
+  z-index: 9999;
+}
+
+.message.success {
+  background: #4CAF50;
+  color: white;
+}
+
+.message.error {
+  background: #F44336;
+  color: white;
+}
+
+/* =======================================================
+   NÚT HÀNH ĐỘNG (TRONG BẢNG)
+   ======================================================= */
+.actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-action {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  margin: 0 5px;
+}
+
+.btn-action.complete { color: green; }
+.btn-action.edit { 
+  color: orange; 
+  text-decoration: none; 
+  margin: 5px 0px;   /* thêm khoảng cách trên dưới */
+}
+
+.btn-action.delete { 
+  color: red; 
+  margin: 5px 0px;   /* thêm khoảng cách trên dưới */
+}
+
+.btn-action:hover {
+  opacity: 0.7;
+}
+
+/* =======================================================
+   MODAL (PHIÊN BẢN DƯỚI)
+   ======================================================= */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-actions {
+  margin-top: 20px;
+}
+
+/* Nút xác nhận / hủy trong modal */
+.btn-confirm {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  margin-right: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background-color: #95a5a6;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* =======================
+   PROFILE (riêng) - gọn hơn
+======================= */
+
+.profile-container {
+  width: 350px; /* nhỏ hơn từ 400px */
+  background: #fff;
+  padding: 20px; /* giảm từ 25px */
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  margin: auto;
+}
+
+/* Tiêu đề */
+.profile-container h2 {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 15px; /* giảm từ 20px */
+  font-size: 20px; /* giảm một chút */
+}
+
+/* Căn giữa link trở về */
+.profile-container p {
+  text-align: center; /* căn giữa nội dung */
+  margin-top: 15px;   /* khoảng cách trên */
+}
+
+.profile-container p a {
+  color: #007bff;        /* chữ màu xanh */
+  text-decoration: none; /* bỏ gạch chân */
+  font-weight: normal;   /* chữ bình thường */
+}
+
+.profile-container p a:hover {
+  color: #0056b3;       /* màu hover đậm hơn */
+}
+
+
+
+
+
+.profile-container .back-btn:hover {
+  background: #1e7e34;
+}
+
+/* Thông tin profile */
+.profile-container #profile-info p {
+  font-size: 14px; /* giảm từ 15px */
+  margin-bottom: 8px; /* giảm từ 10px */
+  text-align: left; /* giữ text căn trái */
+}
+
+.profile-container #profile-info strong {
+  color: #333;
+}
+
+/* Input trong profile */
+.profile-container input[type="email"],
+.profile-container input[type="password"] {
+  width: 100%;
+  padding: 8px; /* giảm từ 10px */
+  margin: 6px 0 10px 0; /* giảm margin */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px; /* giảm font-size */
+  text-align: left; /* giữ nội dung nhập căn trái */
+}
+
+/* Nút hành động */
+.profile-container button {
+  display: block;           /* đổi từ inline-block sang block để căn giữa */
+  margin: 5px auto 0 auto;  /* căn giữa ngang, margin top 5px */
+  padding: 8px 12px; /* nhỏ hơn */
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px; /* nhỏ hơn */
+  
+}
+
+.profile-container button:hover {
+  background-color: #0056b3;
+}
+
+/* Thông báo */
+.profile-container #email-msg, 
+.profile-container #pass-msg {
+  margin-top: 8px; /* nhỏ hơn */
+  font-size: 13px; /* nhỏ hơn */
+  text-align: left; /* giữ text căn trái */
+}
+
+.profile-container #email-msg.success, 
+.profile-container #pass-msg.success {
+  color: green;
+}
+
+.profile-container #email-msg.error, 
+.profile-container #pass-msg.error {
+  color: red;
+}
+
+/* Tiêu đề section */
+.profile-container h3 {
+  color: #333;
+  margin-top: 15px; /* giảm từ 20px */
+  margin-bottom: 8px; /* giảm từ 10px */
+  font-size: 15px; /* nhỏ hơn */
+}
+
+/* =======================================================
+   MÀU CHO ĐỘ ƯU TIÊN (priority)
+   ======================================================= */
+.priority-low {
+  color: #28a745;          /* xanh lá */
+  font-weight: bold;
+}
+
+.priority-medium {
+  color: #ff9800;          /* cam */
+  font-weight: bold;
+}
+
+.priority-high {
+  color: #e74c3c;          /* đỏ */
+  font-weight: bold;
+}
+
+/* Ô nhập trong modal (edit category) */
+#editModal input[type="text"] {
+  width: 100%;                /* chiếm toàn bộ chiều rộng */
+  padding: 10px;              /* padding trong ô */
+  margin: 12px 0;             /* khoảng cách trên dưới */
+  border: 1px solid #ccc;     /* viền xám nhạt */
+  border-radius: 6px;         /* bo góc mềm */
+  font-size: 14px;            /* chữ vừa phải */
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Hiệu ứng khi người dùng bấm vào */
+#editModal input[type="text"]:focus {
+  border-color: #007bff;      /* đổi màu viền xanh */
+  box-shadow: 0 0 4px rgba(0,123,255,0.4); /* thêm bóng xanh */
+  outline: none;              /* bỏ viền mặc định */
+}
+/* Label */
+.form-container label,
+.modal-content label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #333;
+  text-align: left;
+}
+
+/* Ô nhập */
+.form-container input[type="text"],
+.modal-content input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.form-container input[type="text"]:focus,
+.modal-content input[type="text"]:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0,123,255,0.4);
+  outline: none;
+}
+/*css cho lịch*/
+#calendar {
+  width: 400px;     /* chỉnh ngang */
+  height: 300px;    /* chỉnh cao */
+  margin: 20px auto;
+  font-size: 13px;  /* thu nhỏ chữ */
+}
+
+
+
+
+
+
+
+.logout-btn:hover {
+  background-color: darkred;
+}
+
+.categories-btn {
+  background: #28a745;
+}
+
+.profile-btn{
+  background: #28a745;  
+}
+
+.categories-btn:hover {
+  background: #1e7e34;
+}
+
+.index {                    
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 15px;
+  color: white;
+  vertical-align: middle; /* giữ nút cân bằng */
+}
+
+.add-btn {
+  background: #28a745;
+}
+
+.add-btn:hover {
+  background: #1e7e34;
+}
+
+.profile-btn:hover{
+  background: #1e7e34;
+}
+
+.uutien{
+  margin-bottom: 20px;
+}
+
+header {
+  position: fixed;     
+  top: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(70deg, #358aa3, #a022c0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* đẩy nội dung 2 bên */
+  padding: 0 20px;
+  box-shadow: 0 4px 7px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* khoảng cách giữa ảnh và chữ */
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+.logo span{
+  color: #ec6729;
+}
+
+header .logo img {
+  height: 90px;   /* chỉnh kích thước logo */
+  width: auto;
+}
+
+.logout-btn {
+  position: fixed;
+  background: red;
+  right: 20px;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+
+/* --- CSS CHO KHU VỰC TÌM KIẾM (NHỎ GỌN) --- */
+
+.search-filter-container {
+  display: flex;
+  width: 100%;
+  max-width: 450px; /* Giảm chiều rộng tối đa */
+  margin-bottom: 20px;
+  border-radius: 6px; /* Giảm bo góc một chút */
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); /* Giảm bóng đổ */
+}
+
+#globalSearchInput {
+  flex-grow: 1;
+  border: 1px solid #ddd;
+  padding: 10px 12px; /* Giảm padding (chiều cao) */
+  font-size: 14px; /* Giảm kích thước chữ */
+  outline: none;
+  transition: border-color 0.2s ease;
+  border-right: none;
+}
+
+#globalSearchInput:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0,123,255,0.2);
+}
+
+#globalSearchButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0 18px; /* Giảm padding nút */
+  font-size: 14px; /* Giảm kích thước chữ */
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#globalSearchButton:hover {
+  background-color: #0056b3;
+}
+
+/* ===============================
+   🎨 PHÂN TRANG CHUNG CHO CẢ 2
+   (Reminders & Categories)
+   =============================== */
+
+   #reminderPagination,
+   #categoryPagination {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     gap: 6px;
+     margin-top: 15px;
+     
+     flex-wrap: nowrap;
+   }
+   
+   /* Nút số trang */
+   #reminderPagination button{
+     padding: 6px 10px;
+     border: 1px solid #ccc;
+     background: #fff;
+     cursor: pointer;
+     border-radius: 5px;
+     transition: all 0.2s ease;
+     font-size: 14px;
+     min-width: 32px;
+     color: black;
+   }
+   #categoryPagination button {
+   
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    min-width: 32px;
+    color: black;
+    width: auto !important;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-weight: normal;
+  }
+   
+   /* Hover */
+   #reminderPagination button:hover:not(:disabled),
+   #categoryPagination button:hover:not(:disabled) {
+     background: #f0f0f0;
+   }
+   
+   /* Active page */
+   #reminderPagination button.active-page,
+   #categoryPagination button.active-page {
+     background: #007bff;
+     color: white;
+     border-color: #007bff;
+   }
+   
+   /* Nút "<" và ">" */
+   #reminderPagination button:disabled,
+   #categoryPagination button:disabled {
+     opacity: 0.5;
+     cursor: not-allowed;
+   }
+   
+   /* Dấu "..." */
+   #reminderPagination .dots,
+   #categoryPagination .dots {
+     color: #666;
+     padding: 0 4px;
+     font-size: 15px;
+     user-select: none;
+   }
